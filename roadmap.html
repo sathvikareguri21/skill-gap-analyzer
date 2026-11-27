@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Learning Roadmap | Skill Gap Analyzer</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f2ff;
+            color: #292344;
+            min-height: 100vh;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 30px auto;
+            background: white;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 5px 25px rgba(60, 40, 100, 0.08);
+        }
+
+        h1 {
+            color: #673ab7;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        .job-box {
+            background: #f0ebff;
+            padding: 16px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            text-align: center;
+            color: #5633a5;
+            font-weight: bold;
+        }
+
+        .result-box {
+            background: #faf9ff;
+            border-left: 5px solid #7952c7;
+            padding: 20px;
+            margin-bottom: 18px;
+            border-radius: 10px;
+        }
+
+        .result-box h3 {
+            color: #6039ad;
+            margin-bottom: 10px;
+        }
+
+        .result-box p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .success {
+            background: #eaf8ef;
+            color: #237a43;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .buttons a {
+            background: #7044bd;
+            color: white;
+            text-decoration: none;
+            padding: 12px 22px;
+            border-radius: 8px;
+            transition: 0.2s;
+        }
+
+        .buttons a:hover {
+            background: #512c96;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🚀 Your Learning Roadmap</h1>
+
+        <p class="subtitle">
+            Follow these learning steps to prepare for your target career.
+        </p>
+
+        <div class="job-box">
+            Target Job: {{ target_job }}
+        </div>
+
+        {% if roadmap %}
+
+            {% for item in roadmap %}
+                <div class="result-box">
+                    <h3>{{ loop.index }}. {{ item.skill }}</h3>
+                    <p>{{ item.description }}</p>
+                </div>
+            {% endfor %}
+
+        {% else %}
+
+            <div class="success">
+                <h3>🎉 Congratulations!</h3>
+                <p>No missing skills found. You are ready for your target job!</p>
+            </div>
+
+        {% endif %}
+
+        <div class="buttons">
+            <a href="/">Back to Home</a>
+            <a href="/dashboard">View Dashboard</a>
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,213 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skill Analysis Results</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 25px;
+            font-family: Arial, sans-serif;
+            background: #f3f4ff;
+            color: #252747;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        header {
+            background: linear-gradient(135deg, #4f46e5, #764ba2);
+            color: white;
+            padding: 30px;
+            border-radius: 18px;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+
+        .card h2 {
+            color: #5145cd;
+            margin-top: 0;
+        }
+
+        .percentage {
+            color: #5145cd;
+            font-size: 48px;
+            font-weight: bold;
+            text-align: center;
+            margin: 15px 0;
+        }
+
+        .progress {
+            background: #e8e7f5;
+            height: 14px;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #5145cd, #9b65df);
+            height: 100%;
+            border-radius: 20px;
+        }
+
+        ul {
+            padding-left: 25px;
+        }
+
+        li {
+            padding: 7px 0;
+        }
+
+        .matched li {
+            color: #16834a;
+        }
+
+        .missing li {
+            color: #d97706;
+        }
+
+        .suggestions li {
+            color: #5145cd;
+        }
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 25px;
+        }
+
+        .buttons a {
+            text-decoration: none;
+            background: #5145cd;
+            color: white;
+            padding: 13px 20px;
+            border-radius: 9px;
+            font-weight: bold;
+        }
+
+        .buttons a:hover {
+            background: #3730a3;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 12px;
+            }
+
+            header {
+                padding: 22px 12px;
+            }
+
+            .percentage {
+                font-size: 40px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>Skill Gap Analysis Results</h1>
+        <p>Your Career Growth Report</p>
+    </header>
+
+    <div class="card">
+        <h2>Hello, {{ name }}!</h2>
+        <p>Target Job:
+            <strong>{{ target_job }}</strong>
+        </p>
+    </div>
+
+    <div class="card">
+        <h2>Skill Match</h2>
+
+        <div class="percentage">
+            {{ match_percentage }}%
+        </div>
+
+        <div class="progress">
+            <div class="progress-fill"
+                 style="width: {{ match_percentage }}%;">
+            </div>
+        </div>
+
+        <p style="text-align:center;">
+            Your current skills match {{ match_percentage }}%
+            of the listed skills for this role.
+        </p>
+    </div>
+
+    <div class="card matched">
+        <h2>Skills You Already Have</h2>
+
+        {% if matched_skills %}
+            <ul>
+                {% for skill in matched_skills %}
+                    <li>{{ skill }}</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No matching skills found yet. Keep learning!</p>
+        {% endif %}
+    </div>
+
+    <div class="card missing">
+        <h2>Skills You Need to Learn</h2>
+
+        {% if missing_skills %}
+            <ul>
+                {% for skill in missing_skills %}
+                    <li>{{ skill }}</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>Great! You have listed all the required skills.</p>
+        {% endif %}
+    </div>
+
+    <div class="card suggestions">
+        <h2>Learning Suggestions</h2>
+
+        {% if suggestions %}
+            <ul>
+                {% for suggestion in suggestions %}
+                    <li>{{ suggestion }}</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>Continue practising your skills through projects.</p>
+        {% endif %}
+    </div>
+
+    <div class="buttons">
+        <a href="/">Analyze Another Job Role</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/roadmap">Learning Roadmap</a>
+    </div>
+
+</div>
+
+</body>
+</html>

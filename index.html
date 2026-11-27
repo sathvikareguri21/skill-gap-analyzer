@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skill Gap Analyzer 2.0</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .navigation {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 25px 0;
+        }
+
+        .navigation a {
+            text-decoration: none;
+            padding: 10px 16px;
+            background: #2563eb;
+            color: white;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .navigation a:hover {
+            background: #1d4ed8;
+        }
+
+        .welcome {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .welcome h1 {
+            color: #2563eb;
+        }
+
+        .welcome p {
+            font-size: 17px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 40px auto;
+            padding: 30px;
+        }
+
+        form label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        form input,
+        form textarea,
+        form select {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            margin-top: 8px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+
+        form button {
+            width: 100%;
+            margin-top: 22px;
+            padding: 13px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        form button:hover {
+            background: #1d4ed8;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="welcome">
+            <h1>Skill Gap Analyzer 2.0</h1>
+            <p>Discover the skills you need for your dream career.</p>
+        </div>
+
+        <div class="navigation">
+            <a href="/resume">Resume Analysis</a>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/roadmap">Learning Roadmap</a>
+            <a href="/recommend">Career Recommendations</a>
+            <a href="/logout">Logout</a>
+        </div>
+
+        <form action="/analyze" method="POST">
+
+            <label for="name">Your Name</label>
+            <input
+                type="text"
+                id="name"
+                name="name"
+                placeholder="Enter your name"
+                required
+            >
+
+            <label for="skills">Your Current Skills</label>
+            <textarea
+                id="skills"
+                name="skills"
+                rows="4"
+                placeholder="Example: Python, SQL, HTML, CSS"
+                required
+            ></textarea>
+
+            <label for="target_job">Choose Your Target Job</label>
+
+            <select id="target_job" name="target_job" required>
+                <option value="">-- Select a Job Role --</option>
+
+                {% for role in job_roles %}
+                    <option value="{{ role }}">{{ role }}</option>
+                {% endfor %}
+
+            </select>
+
+            <button type="submit">
+                Analyze My Skills
+            </button>
+
+        </form>
+
+    </div>
+
+</body>
+</html>

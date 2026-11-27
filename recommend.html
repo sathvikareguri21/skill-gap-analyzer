@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Career Recommendations | Skill Gap Analyzer</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f2ff;
+            color: #292344;
+            min-height: 100vh;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 30px auto;
+            background: white;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 5px 25px rgba(60, 40, 100, 0.08);
+        }
+
+        h1 {
+            color: #673ab7;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        form {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        input {
+            flex: 1;
+            min-width: 0;
+            padding: 14px;
+            border: 1px solid #d8ccef;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #7952c7;
+        }
+
+        button {
+            background: #7044bd;
+            color: white;
+            border: none;
+            padding: 14px 22px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background: #512c96;
+        }
+
+        h2 {
+            color: #5633a5;
+            margin-bottom: 20px;
+        }
+
+        .card {
+            background: #faf9ff;
+            border-left: 5px solid #7952c7;
+            padding: 20px;
+            margin-bottom: 16px;
+            border-radius: 10px;
+        }
+
+        .card h3 {
+            color: #6039ad;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #666;
+            margin-top: 8px;
+            line-height: 1.5;
+        }
+
+        .empty {
+            background: #f5f1ff;
+            padding: 20px;
+            border-radius: 10px;
+            color: #666;
+            text-align: center;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 25px;
+            background: #7044bd;
+            color: white;
+            text-decoration: none;
+            padding: 12px 22px;
+            border-radius: 8px;
+        }
+
+        .back-link:hover {
+            background: #512c96;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 22px;
+            }
+
+            form {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>💼 Career Recommendations</h1>
+
+        <p class="subtitle">
+            Discover career opportunities based on your skills.
+        </p>
+
+        <form action="/recommend" method="GET">
+            <input type="text" name="skills"
+                   placeholder="Python, SQL, Excel" required>
+
+            <button type="submit">Find Careers</button>
+        </form>
+
+        <h2>Recommended Careers</h2>
+
+        {% if recommendations %}
+
+            {% for item in recommendations %}
+                <div class="card">
+                    <h3>{{ item.role }}</h3>
+
+                    <p>
+                        <strong>Skill Match:</strong>
+                        {{ item.percentage }}%
+                    </p>
+
+                    <p>
+                        <strong>Matched Skills:</strong>
+                        {{ item.matched | join(', ') }}
+                    </p>
+                </div>
+            {% endfor %}
+
+        {% else %}
+
+            <div class="empty">
+                No recommendations yet. Enter your skills above to discover suitable careers.
+            </div>
+
+        {% endif %}
+
+        <a href="/" class="back-link">Back to Home</a>
+
+    </div>
+
+</body>
+</html>
